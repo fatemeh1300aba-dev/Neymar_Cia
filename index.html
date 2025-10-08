@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neymar Restaurant - رستوران نیمار</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #8B0000 0%, #B22222 50%, #FFD700 100%);
+            background-attachment: fixed;
+        }
+        
+        .luxury-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 20px 40px rgba(139, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .luxury-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(139, 0, 0, 0.4);
+            border-color: #FFD700;
+        }
+        
+        .gold-text {
+            background: linear-gradient(135deg, #FFD700, #D4AF37, #B8860B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, #FFD700, #D4AF37);
+            color: #8B0000;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+        }
+        
+        .nav-item {
+            position: relative;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, #FFD700, #D4AF37);
+            color: #8B0000;
+            font-weight: bold;
+        }
+        
+        .food-image {
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .food-card:hover .food-image {
+            transform: scale(1.1);
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(135deg, #FFD700, #D4AF37);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-gray-800">
+    <!-- هدر -->
+    <header class="glass-effect fixed w-full z-50 shadow-2xl">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex flex-col lg:flex-row justify-between items-center space-y-4 lg:space-y-0">
+                <!-- لوگو و نام رستوران -->
+                <div class="flex items-center space-x-4">
+                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-red-600 rounded-full flex items-center justify-center shadow-2xl floating">
+                        <span class="text-white font-bold text-2xl">N</span>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold gold-text">Neymar Restaurant</h1>
+                        <p class="text-white text-sm">تجربه‌ای لاکچری از طعم‌های بی‌نظیر</p>
+                    </div>
+                </div>
+                
+                <!-- منوی ناوبری -->
+                <nav class="flex flex-wrap justify-center gap-2">
+                    <button onclick="showSection('home')" class="nav-item active text-white">
+                        <i class="fas fa-home ml-2"></i>
+                        صفحه اصلی
+                    </button>
+                    <button onclick="showSection('menu')" class="nav-item text-white">
+                        <i class="fas fa-utensils ml-2"></i>
+                        نمایش منو
+                    </button>
+                    <button onclick="showSection('location')" class="nav-item text-white">
+                        <i class="fas fa-map-marker-alt ml-2"></i>
+                        لوکیشن ما
+                    </button>
+                    <button onclick="showSection('contact')" class="nav-item text-white">
+                        <i class="fas fa-address-card ml-2"></i>
+                        آدرس ما
+                    </button>
+                    <button onclick="showSection('my-orders')" class="nav-item text-white">
+                        <i class="fas fa-clipboard-list ml-2"></i>
+                        سفارش‌های من
+                    </button>
+                    <button onclick="showSection('admin-login')" class="nav-item bg-yellow-500 text-red-800 font-bold">
+                        <i class="fas fa-lock ml-2"></i>
+                        ورود مدیر
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- محتوای اصلی -->
+    <main class="pt-32 pb-20">
+        <!-- صفحه اصلی -->
+        <section id="home" class="min-h-screen px-6">
+            <div class="container mx-auto text-center">
+                <div class="luxury-card rounded-3xl p-12 max-w-4xl mx-auto">
+                    <h2 class="text-5xl font-bold gold-text mb-6">به رستوران نیمار خوش آمدید</h2>
+                    <p class="text-2xl text-gray-700 mb-8 leading-relaxed">
+                        مکانی برای لذت بردن از بهترین طعم‌ها در فضایی لاکچری و رویایی
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                        <div class="luxury-card rounded-2xl p-6">
+                            <i class="fas fa-crown text-4xl gold-text mb-4"></i>
+                            <h3 class="text-xl font-bold text-red-800 mb-2">کیفیت عالی</h3>
+                            <p class="text-gray-600">با بهترین مواد اولیه و شیف‌های حرفه‌ای</p>
+                        </div>
+                        <div class="luxury-card rounded-2xl p-6">
+                            <i class="fas fa-heart text-4xl gold-text mb-4"></i>
+                            <h3 class="text-xl font-bold text-red-800 mb-2">طعم بی‌نظیر</h3>
+                            <p class="text-gray-600">تجربه‌ای متفاوت از ترکیب طعم‌ها</p>
+                        </div>
+                        <div class="luxury-card rounded-2xl p-6">
+                            <i class="fas fa-star text-4xl gold-text mb-4"></i>
+                            <h3 class="text-xl font-bold text-red-800 mb-2">خدمات VIP</h3>
+                            <p class="text-gray-600">مهمان‌نوازی در سطح استانداردهای جهانی</p>
+                        </div>
+                    </div>
+                    <button onclick="showSection('menu')" class="btn-gold px-12 py-4 rounded-full text-xl font-bold shadow-2xl">
+                        <i class="fas fa-utensils ml-2"></i>
+                        مشاهده منوی کامل
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- منو -->
+        <section id="menu" class="min-h-screen px-6 hidden">
+            <div class="container mx-auto">
+                <h2 class="section-title gold-text">منوی رستوران نیمار</h2>
+                
+                <!-- فیلتر دسته‌ها -->
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button class="filter-btn active bg-gradient-to-r from-yellow-400 to-red-500 text-white px-6 py-3 rounded-full font-bold shadow-lg" data-category="all">
+                        همه موارد
+                    </button>
+                    <button class="filter-btn bg-white text-red-700 px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl transition" data-category="main">
+                        غذای اصلی
+                    </button>
+                    <button class="filter-btn bg-white text-red-700 px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl transition" data-category="appetizer">
+                        پیش غذا
+                    </button>
+                    <button class="filter-btn bg-white text-red-700 px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl transition" data-category="dessert">
+                        دسر
+                    </button>
+                    <button class="filter-btn bg-white text-red-700 px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl transition" data-category="drink">
+                        نوشیدنی
+                    </button>
+                </div>
+
+                <!-- لیست غذاها -->
+                <div id="food-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- غذاها اینجا لود می‌شوند -->
+                </div>
+            </div>
+
+            <!-- سبد خرید -->
+            <div id="cart" class="fixed bottom-6 left-6 luxury-card rounded-2xl p-6 shadow-2xl hidden">
+                <div class="flex items-center space-x-3 mb-4">
+                    <i class="fas fa-shopping-cart text-2xl gold-text"></i>
+                    <h3 class="text-xl font-bold text-red-800">سبد خرید شما</h3>
+                </div>
+                <div id="cart-items" class="max-h-40 overflow-y-auto mb-4"></div>
+                <button onclick="showCheckout()" class="btn-gold w-full py-3 rounded-xl font-bold">
+                    <i class="fas fa-credit-card ml-2"></i>
+                    تکمیل سفارش
+                </button>
+            </div>
+        </section>
+
+        <!-- لوکیشن -->
+        <section id="location" class="min-h-screen px-6 hidden">
+            <div class="container mx-auto">
+                <h2 class="section-title gold-text">لوکیشن ما</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="luxury-card rounded-3xl p-8">
+                        <h3 class="text-3xl font-bold text-red-800 mb-6 text-center">دسترسی آسان</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-red-500 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">آدرس دقیق</h4>
+                                    <p class="text-gray-600">تهران، خیابان ولیعصر، پلاک ۱۲۳۴</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-red-500 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-subway text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">دسترسی مترو</h4>
+                                    <p class="text-gray-600">ایستگاه مترو ولیعصر - ۵ دقیقه پیاده‌روی</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-red-500 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-car text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">پارکینگ</h4>
+                                    <p class="text-gray-600">پارکینگ اختصاصی رایگان برای مهمانان</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="luxury-card rounded-3xl p-6">
+                        <div class="bg-gray-200 rounded-2xl h-96 flex items-center justify-center">
+                            <i class="fas fa-map text-6xl text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- آدرس و تماس -->
+        <section id="contact" class="min-h-screen px-6 hidden">
+            <div class="container mx-auto">
+                <h2 class="section-title gold-text">آدرس و تماس با ما</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div class="luxury-card rounded-3xl p-8">
+                        <h3 class="text-3xl font-bold text-red-800 mb-6 text-center">اطلاعات تماس</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4 p-4 bg-gradient-to-r from-yellow-50 to-red-50 rounded-2xl">
+                                <div class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-phone-alt text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">تلفن رزرو</h4>
+                                    <p class="text-gray-600 text-xl">۰۲۱-۱۲۳۴۵۶۷۸</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 p-4 bg-gradient-to-r from-yellow-50 to-red-50 rounded-2xl">
+                                <div class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-clock text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">ساعات کاری</h4>
+                                    <p class="text-gray-600">هر روز از ۱۲ ظهر تا ۱۲ شب</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 p-4 bg-gradient-to-r from-yellow-50 to-red-50 rounded-2xl">
+                                <div class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-envelope text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">ایمیل</h4>
+                                    <p class="text-gray-600">info@neymar-restaurant.ir</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="luxury-card rounded-3xl p-8">
+                        <h3 class="text-3xl font-bold text-red-800 mb-6 text-center">آدرس رستوران</h3>
+                        <div class="bg-gradient-to-br from-yellow-400 to-red-500 p-1 rounded-2xl">
+                            <div class="bg-white rounded-xl p-6 h-full">
+                                <p class="text-lg text-gray-700 leading-8 text-center">
+                                    تهران، خیابان ولیعصر،<br>
+                                    نرسیده به میدان ولیعصر،<br>
+                                    پلاک ۱۲۳۴، طبقه دوم<br>
+                                    <span class="font-bold text-red-600">رستوران نیمار</span>
+                                </p>
+                                <div class="mt-6 text-center">
+                                    <button class="btn-gold px-8 py-3 rounded-full font-bold">
+                                        <i class="fas fa-directions ml-2"></i>
+                                        مسیریابی با GPS
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- سفارش‌های من -->
+        <section id="my-orders" class="min-h-screen px-6 hidden">
+            <div class="container mx-auto">
+                <h2 class="section-title gold-text">سفارش‌های من</h2>
+                <div id="orders-list" class="max-w-4xl mx-auto space-y-6">
+                    <!-- سفارش‌ها اینجا نمایش داده می‌شوند -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ورود مدیر -->
+        <section id="admin-login" class="min-h-screen px-6 hidden">
+            <div class="container mx-auto max-w-md">
+                <div class="luxury-card rounded-3xl p-8 text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-yellow-400 to-red-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-lock text-white text-2xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold gold-text mb-6">ورود مدیر</h2>
+                    <input type="password" id="admin-code" placeholder="کد دسترسی مدیر" class="w-full p-4 rounded-2xl border-2 border-yellow-300 bg-white text-gray-800 text-center text-xl font-bold mb-6 focus:outline-none focus:border-yellow-500">
+                    <button onclick="adminLogin()" class="btn-gold w-full py-4 rounded-2xl text-xl font-bold shadow-2xl">
+                        <i class="fas fa-sign-in-alt ml-2"></i>
+                        ورود به پنل مدیریت
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- پنل مدیریت -->
+        <section id="admin-panel" class="min-h-screen px-6 hidden">
+            <div class="container mx-auto">
+                <h2 class="section-title gold-text">پنل مدیریت رستوران نیمار</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- افزودن غذا -->
+                    <div class="luxury-card rounded-3xl p-6">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">
+                            <i class="fas fa-plus-circle ml-2"></i>
+                            افزودن غذای جدید
+                        </h3>
+                        <div class="space-y-4">
+                            <input type="text" id="food-name" placeholder="نام غذا" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white">
+                            <textarea id="food-desc" placeholder="توضیحات غذا" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white h-24"></textarea>
+                            <input type="number" id="food-price" placeholder="قیمت (تومان)" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white">
+                            <select id="food-category" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white">
+                                <option value="main">غذای اصلی</option>
+                                <option value="appetizer">پیش غذا</option>
+                                <option value="dessert">دسر</option>
+                                <option value="drink">نوشیدنی</option>
+                            </select>
+                            <button onclick="addFood()" class="btn-gold w-full py-3 rounded-xl font-bold">
+                                <i class="fas fa-plus ml-2"></i>
+                                افزودن به منو
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- مدیریت سفارش‌ها -->
+                    <div class="luxury-card rounded-3xl p-6">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">
+                            <i class="fas fa-clipboard-list ml-2"></i>
+                            سفارش‌های در انتظار
+                        </h3>
+                        <div id="pending-orders" class="space-y-4 max-h-96 overflow-y-auto">
+                            <!-- سفارش‌های pending اینجا نمایش داده می‌شوند -->
+                        </div>
+                    </div>
+
+                    <!-- آمار و گزارش -->
+                    <div class="luxury-card rounded-3xl p-6">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">
+                            <i class="fas fa-chart-bar ml-2"></i>
+                            آمار رستوران
+                        </h3>
+                        <div class="space-y-4 text-center">
+                            <div class="bg-gradient-to-r from-yellow-400 to-red-500 p-1 rounded-2xl">
+                                <div class="bg-white rounded-xl p-4">
+                                    <h4 class="font-bold text-gray-800">تعداد سفارشات امروز</h4>
+                                    <p class="text-3xl font-bold gold-text" id="today-orders">۰</p>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-yellow-400 to-red-500 p-1 rounded-2xl">
+                                <div class="bg-white rounded-xl p-4">
+                                    <h4 class="font-bold text-gray-800">درآمد امروز</h4>
+                                    <p class="text-2xl font-bold gold-text" id="today-income">۰ تومان</p>
+                                </div>
+                            </div>
+                            <button onclick="updateStats()" class="btn-gold w-full py-3 rounded-xl font-bold">
+                                <i class="fas fa-sync-alt ml-2"></i>
+                                بروزرسانی آمار
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- فوتر -->
+    <footer class="glass-effect text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-red-600 rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold">N</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold">Neymar Restaurant</h3>
+                        <p class="text-sm">تجربه‌ای لاکچری از طعم‌های بی‌نظیر</p>
+                    </div>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-2xl text-white hover:text-yellow-300 transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-2xl text-white hover:text-yellow-300 transition">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="#" class="text-2xl text-white hover:text-yellow-300 transition">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+            <hr class="my-6 border-yellow-300 opacity-30">
+            <p class="text-sm">© 2024 Neymar Restaurant. تمامی حقوق محفوظ است.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
